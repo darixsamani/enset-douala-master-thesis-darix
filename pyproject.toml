@@ -9,3 +9,9 @@ dependencies = [
     "pandas>=3.1.2",
     "scikit-fuzzy>=0.5.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.7.0",
+]
