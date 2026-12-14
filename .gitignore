@@ -1,0 +1,159 @@
+
+# ==========================================
+# Python
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================================
+# Virtual environments
+# ==========================================
+
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Python package/build artifacts
+# ==========================================
+
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+.Python
+
+# ==========================================
+# Jupyter Notebook / JupyterLab
+# ==========================================
+
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Jupyter runtime files
+.jupyter/
+.jupyter_cache/
+profile_default/
+ipython_config.py
+ipython_kernel_config.py
+
+# JupyterLab workspace settings
+.jupyterlab-workspace/
+
+# ==========================================
+# Python IDEs and editors
+# ==========================================
+
+.vscode/
+.idea/
+.spyproject/
+.spyderproject
+.ropeproject/
+
+# ==========================================
+# Testing and coverage
+# ==========================================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# Scientific computing / Machine Learning
+# ==========================================
+
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# NumPy / Pandas generated data
+*.npy
+*.npz
+*.parquet
+
+# ==========================================
+# Research datasets (review before committing)
+# ==========================================
+
+# Uncomment if datasets should not be tracked:
+# data/raw/
+# data/processed/
+
+# ==========================================
+# Generated plots and figures
+# ==========================================
+
+# Uncomment if all generated plots should be ignored:
+# outputs/
+# results/
+
+# ==========================================
+# LaTeX
+# ==========================================
+
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# ==========================================
+# Operating systems
+# ==========================================
+
+.DS_Store
+Thumbs.db
+*~
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
