@@ -16,5 +16,6 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "ipympl>=0.10.0",
     "jupyterlab>=4.7.0",
 ]
