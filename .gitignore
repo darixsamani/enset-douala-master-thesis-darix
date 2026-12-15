@@ -111,8 +111,9 @@ htmlcov/
 # ==========================================
 
 # Uncomment if datasets should not be tracked:
-# data/raw/
-# data/processed/
+data/raw/
+data/
+data/processed/
 
 # ==========================================
 # Generated plots and figures
