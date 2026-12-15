@@ -4,6 +4,7 @@ description = "This repository contains all the code of my master thesis at ENSE
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    "branca>=0.8.2",
     "folium>=1.0.0",
     "matplotlib>=3.11.2",
     "networkx>=3.7",
