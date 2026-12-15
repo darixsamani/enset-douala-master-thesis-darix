@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_bef1f0b1179ebf3039c6bba2b699297d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        top: 15px;
+        left: 60px;
+        z-index: 9999;
+        background-color: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        font-family: Arial;
+        font-size: 13px;
+        min-width: 190px;
+    ">
+        <h4 style="margin: 0 0 8px 0;">
+            LTE RSRP Statistics
+        </h4>
+
+        <b>Observations:</b> 10<br>
+        <b>Carrier:</b> All<br>
+        <b>Mean:</b> -110.30 dBm<br>
+        <b>Median:</b> -110.50 dBm<br>
+        <b>Minimum:</b> -113.00 dBm<br>
+        <b>Maximum:</b> -108.00 dBm
+    </div>
+    
+    
+            <div class="folium-map" id="map_bef1f0b1179ebf3039c6bba2b699297d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_bef1f0b1179ebf3039c6bba2b699297d = L.map(
+                "map_bef1f0b1179ebf3039c6bba2b699297d",
+                {
+                    center: [4.012429200000001, 9.74556447],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+
+            
+
+        
+    
+            var tile_layer_49b905912bb696d0ab5afb6e0ed265d3 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri \u2014 Sources: Esri, HERE, Garmin, FAO, NOAA, USGS, EPA, NPS",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_49b905912bb696d0ab5afb6e0ed265d3.addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+            var layer_control_30254a505c60c2844e1d8bb288e8c762_layers = {
+                base_layers : {
+                    "Esri World Street Map" : tile_layer_49b905912bb696d0ab5afb6e0ed265d3,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_30254a505c60c2844e1d8bb288e8c762 = L.control.layers(
+                layer_control_30254a505c60c2844e1d8bb288e8c762_layers.base_layers,
+                layer_control_30254a505c60c2844e1d8bb288e8c762_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+            var mouse_position_9fc99e092f6a17b5fa5892a35997b3d5 = new L.Control.MousePosition(
+                {
+  "position": "bottomright",
+  "separator": " | ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 5,
+  "prefix": "Coordinates:",
+}
+            );
+            mouse_position_9fc99e092f6a17b5fa5892a35997b3d5.options["latFormatter"] =
+                undefined;
+            mouse_position_9fc99e092f6a17b5fa5892a35997b3d5.options["lngFormatter"] =
+                undefined;
+            map_bef1f0b1179ebf3039c6bba2b699297d.addControl(mouse_position_9fc99e092f6a17b5fa5892a35997b3d5);
+        
+    
+    var color_map_6deacf9b9015561d0262e25e37a222e3 = {};
+
+    
+    color_map_6deacf9b9015561d0262e25e37a222e3.color = d3.scale.threshold()
+              .domain([-120.0, -119.8997995991984, -119.79959919839679, -119.6993987975952, -119.59919839679358, -119.49899799599199, -119.39879759519039, -119.29859719438878, -119.19839679358718, -119.09819639278557, -118.99799599198397, -118.89779559118236, -118.79759519038076, -118.69739478957916, -118.59719438877755, -118.49699398797596, -118.39679358717434, -118.29659318637275, -118.19639278557115, -118.09619238476954, -117.99599198396794, -117.89579158316633, -117.79559118236473, -117.69539078156312, -117.59519038076152, -117.49498997995993, -117.39478957915831, -117.29458917835672, -117.1943887775551, -117.09418837675351, -116.99398797595191, -116.8937875751503, -116.7935871743487, -116.69338677354709, -116.59318637274549, -116.49298597194388, -116.39278557114228, -116.29258517034069, -116.19238476953907, -116.09218436873748, -115.99198396793587, -115.89178356713427, -115.79158316633267, -115.69138276553106, -115.59118236472946, -115.49098196392785, -115.39078156312625, -115.29058116232466, -115.19038076152304, -115.09018036072145, -114.98997995991984, -114.88977955911824, -114.78957915831663, -114.68937875751503, -114.58917835671343, -114.48897795591182, -114.38877755511022, -114.28857715430861, -114.18837675350701, -114.0881763527054, -113.9879759519038, -113.88777555110221, -113.7875751503006, -113.687374749499, -113.58717434869739, -113.48697394789579, -113.3867735470942, -113.28657314629258, -113.18637274549098, -113.08617234468937, -112.98597194388778, -112.88577154308618, -112.78557114228457, -112.68537074148297, -112.58517034068136, -112.48496993987976, -112.38476953907815, -112.28456913827655, -112.18436873747495, -112.08416833667334, -111.98396793587175, -111.88376753507013, -111.78356713426854, -111.68336673346694, -111.58316633266533, -111.48296593186373, -111.38276553106212, -111.28256513026052, -111.18236472945893, -111.08216432865731, -110.98196392785572, -110.8817635270541, -110.78156312625251, -110.6813627254509, -110.5811623246493, -110.4809619238477, -110.38076152304609, -110.28056112224449, -110.18036072144288, -110.08016032064128, -109.97995991983967, -109.87975951903807, -109.77955911823648, -109.67935871743487, -109.57915831663327, -109.47895791583167, -109.37875751503006, -109.27855711422846, -109.17835671342685, -109.07815631262525, -108.97795591182364, -108.87775551102204, -108.77755511022045, -108.67735470941884, -108.57715430861724, -108.47695390781563, -108.37675350701403, -108.27655310621242, -108.17635270541082, -108.07615230460922, -107.97595190380761, -107.87575150300601, -107.7755511022044, -107.6753507014028, -107.5751503006012, -107.4749498997996, -107.374749498998, -107.27454909819639, -107.17434869739479, -107.0741482965932, -106.97394789579158, -106.87374749498998, -106.77354709418837, -106.67334669338678, -106.57314629258516, -106.47294589178357, -106.37274549098197, -106.27254509018036, -106.17234468937876, -106.07214428857715, -105.97194388777555, -105.87174348697394, -105.77154308617234, -105.67134268537075, -105.57114228456913, -105.47094188376754, -105.37074148296593, -105.27054108216433, -105.17034068136273, -105.07014028056112, -104.96993987975952, -104.86973947895791, -104.76953907815631, -104.66933867735472, -104.5691382765531, -104.46893787575151, -104.3687374749499, -104.2685370741483, -104.16833667334669, -104.06813627254509, -103.96793587174349, -103.86773547094188, -103.76753507014028, -103.66733466933869, -103.56713426853707, -103.46693386773546, -103.36673346693387, -103.26653306613227, -103.16633266533066, -103.06613226452906, -102.96593186372746, -102.86573146292585, -102.76553106212425, -102.66533066132264, -102.56513026052104, -102.46492985971943, -102.36472945891784, -102.26452905811624, -102.16432865731463, -102.06412825651303, -101.96392785571142, -101.86372745490982, -101.76352705410821, -101.66332665330661, -101.56312625250501, -101.4629258517034, -101.3627254509018, -101.26252505010021, -101.1623246492986, -101.06212424849699, -100.96192384769539, -100.86172344689379, -100.76152304609218, -100.66132264529058, -100.56112224448898, -100.46092184368737, -100.36072144288578, -100.26052104208416, -100.16032064128257, -100.06012024048096, -99.95991983967936, -99.85971943887776, -99.75951903807615, -99.65931863727455, -99.55911823647294, -99.45891783567134, -99.35871743486973, -99.25851703406813, -99.15831663326654, -99.05811623246493, -98.95791583166333, -98.85771543086173, -98.75751503006012, -98.65731462925852, -98.55711422845691, -98.45691382765531, -98.3567134268537, -98.2565130260521, -98.15631262525051, -98.0561122244489, -97.9559118236473, -97.85571142284569, -97.75551102204409, -97.65531062124248, -97.55511022044088, -97.45490981963928, -97.35470941883767, -97.25450901803607, -97.15430861723448, -97.05410821643287, -96.95390781563125, -96.85370741482966, -96.75350701402806, -96.65330661322645, -96.55310621242485, -96.45290581162325, -96.35270541082164, -96.25250501002004, -96.15230460921843, -96.05210420841684, -95.95190380761522, -95.85170340681363, -95.75150300601203, -95.65130260521042, -95.55110220440882, -95.45090180360721, -95.35070140280561, -95.250501002004, -95.1503006012024, -95.0501002004008, -94.9498997995992, -94.8496993987976, -94.749498997996, -94.64929859719439, -94.54909819639279, -94.44889779559118, -94.34869739478958, -94.24849699398797, -94.14829659318637, -94.04809619238478, -93.94789579158316, -93.84769539078157, -93.74749498997996, -93.64729458917836, -93.54709418837675, -93.44689378757515, -93.34669338677355, -93.24649298597194, -93.14629258517034, -93.04609218436875, -92.94589178356713, -92.84569138276552, -92.74549098196393, -92.64529058116233, -92.54509018036072, -92.44488977955912, -92.34468937875752, -92.24448897795591, -92.14428857715431, -92.0440881763527, -91.9438877755511, -91.84368737474949, -91.7434869739479, -91.6432865731463, -91.54308617234469, -91.44288577154309, -91.34268537074148, -91.24248496993988, -91.14228456913827, -91.04208416833667, -90.94188376753507, -90.84168336673346, -90.74148296593187, -90.64128256513027, -90.54108216432866, -90.44088176352706, -90.34068136272545, -90.24048096192385, -90.14028056112224, -90.04008016032064, -89.93987975951904, -89.83967935871743, -89.73947895791584, -89.63927855711422, -89.53907815631263, -89.43887775551102, -89.33867735470942, -89.23847695390782, -89.13827655310621, -89.03807615230461, -88.93787575150301, -88.8376753507014, -88.73747494989979, -88.6372745490982, -88.5370741482966, -88.43687374749499, -88.33667334669339, -88.23647294589179, -88.13627254509018, -88.03607214428858, -87.93587174348698, -87.83567134268537, -87.73547094188376, -87.63527054108216, -87.53507014028057, -87.43486973947896, -87.33466933867736, -87.23446893787576, -87.13426853707415, -87.03406813627254, -86.93386773547094, -86.83366733466934, -86.73346693386773, -86.63326653306613, -86.53306613226454, -86.43286573146293, -86.33266533066131, -86.23246492985972, -86.13226452905812, -86.03206412825651, -85.93186372745491, -85.83166332665331, -85.7314629258517, -85.63126252505009, -85.5310621242485, -85.4308617234469, -85.33066132264528, -85.23046092184369, -85.13026052104209, -85.03006012024048, -84.92985971943888, -84.82965931863728, -84.72945891783567, -84.62925851703406, -84.52905811623246, -84.42885771543087, -84.32865731462925, -84.22845691382766, -84.12825651302606, -84.02805611222445, -83.92785571142284, -83.82765531062124, -83.72745490981964, -83.62725450901803, -83.52705410821643, -83.42685370741484, -83.32665330661322, -83.22645290581163, -83.12625250501003, -83.02605210420842, -82.9258517034068, -82.82565130260521, -82.72545090180361, -82.625250501002, -82.5250501002004, -82.4248496993988, -82.3246492985972, -82.22444889779558, -82.12424849699399, -82.02404809619239, -81.92384769539078, -81.82364729458918, -81.72344689378758, -81.62324649298597, -81.52304609218436, -81.42284569138278, -81.32264529058116, -81.22244488977955, -81.12224448897796, -81.02204408817636, -80.92184368737475, -80.82164328657315, -80.72144288577155, -80.62124248496994, -80.52104208416833, -80.42084168336673, -80.32064128256513, -80.22044088176352, -80.12024048096193, -80.02004008016033, -79.91983967935872, -79.8196392785571, -79.71943887775551, -79.61923847695391, -79.5190380761523, -79.4188376753507, -79.3186372745491, -79.21843687374749, -79.11823647294588, -79.0180360721443, -78.91783567134269, -78.81763527054107, -78.71743486973948, -78.61723446893788, -78.51703406813627, -78.41683366733467, -78.31663326653307, -78.21643286573146, -78.11623246492985, -78.01603206412825, -77.91583166332666, -77.81563126252505, -77.71543086172345, -77.61523046092185, -77.51503006012024, -77.41482965931863, -77.31462925851704, -77.21442885771543, -77.11422845691382, -77.01402805611222, -76.91382765531063, -76.81362725450902, -76.71342685370742, -76.61322645290582, -76.51302605210421, -76.4128256513026, -76.312625250501, -76.2124248496994, -76.11222444889779, -76.0120240480962, -75.9118236472946, -75.81162324649299, -75.71142284569137, -75.61122244488978, -75.51102204408818, -75.41082164328657, -75.31062124248497, -75.21042084168337, -75.11022044088176, -75.01002004008015, -74.90981963927857, -74.80961923847696, -74.70941883767534, -74.60921843687375, -74.50901803607215, -74.40881763527054, -74.30861723446894, -74.20841683366734, -74.10821643286573, -74.00801603206412, -73.90781563126252, -73.80761523046093, -73.70741482965931, -73.60721442885772, -73.50701402805612, -73.40681362725451, -73.3066132264529, -73.20641282565131, -73.1062124248497, -73.00601202404809, -72.90581162324649, -72.8056112224449, -72.70541082164328, -72.60521042084169, -72.50501002004009, -72.40480961923848, -72.30460921843687, -72.20440881763527, -72.10420841683367, -72.00400801603206, -71.90380761523046, -71.80360721442887, -71.70340681362725, -71.60320641282564, -71.50300601202404, -71.40280561122245, -71.30260521042084, -71.20240480961924, -71.10220440881764, -71.00200400801603, -70.90180360721442, -70.80160320641284, -70.70140280561122, -70.60120240480961, -70.50100200400801, -70.40080160320642, -70.3006012024048, -70.20040080160321, -70.10020040080161, -70.0])
+              .range(['#ff0000ff', '#ff0000ff', '#ff0100ff', '#ff0200ff', '#ff0300ff', '#ff0400ff', '#ff0500ff', '#ff0600ff', '#ff0700ff', '#ff0800ff', '#ff0900ff', '#ff0a00ff', '#ff0b00ff', '#ff0c00ff', '#ff0d00ff', '#ff0e00ff', '#ff0f00ff', '#ff1000ff', '#ff1100ff', '#ff1200ff', '#ff1300ff', '#ff1400ff', '#ff1500ff', '#ff1600ff', '#ff1700ff', '#ff1800ff', '#ff1900ff', '#ff1a00ff', '#ff1b00ff', '#ff1c00ff', '#ff1d00ff', '#ff1e00ff', '#ff1f00ff', '#ff2000ff', '#ff2100ff', '#ff2200ff', '#ff2300ff', '#ff2400ff', '#ff2500ff', '#ff2600ff', '#ff2700ff', '#ff2800ff', '#ff2900ff', '#ff2a00ff', '#ff2b00ff', '#ff2c00ff', '#ff2d00ff', '#ff2e00ff', '#ff2f00ff', '#ff3000ff', '#ff3100ff', '#ff3200ff', '#ff3300ff', '#ff3400ff', '#ff3500ff', '#ff3600ff', '#ff3700ff', '#ff3800ff', '#ff3900ff', '#ff3a00ff', '#ff3b00ff', '#ff3c00ff', '#ff3d00ff', '#ff3e00ff', '#ff3f00ff', '#ff4000ff', '#ff4100ff', '#ff4200ff', '#ff4300ff', '#ff4400ff', '#ff4500ff', '#ff4600ff', '#ff4700ff', '#ff4800ff', '#ff4900ff', '#ff4a00ff', '#ff4b00ff', '#ff4c00ff', '#ff4d00ff', '#ff4e00ff', '#ff4f00ff', '#ff5000ff', '#ff5100ff', '#ff5200ff', '#ff5300ff', '#ff5400ff', '#ff5500ff', '#ff5600ff', '#ff5700ff', '#ff5800ff', '#ff5900ff', '#ff5a00ff', '#ff5b00ff', '#ff5c00ff', '#ff5d00ff', '#ff5e00ff', '#ff5f00ff', '#ff6000ff', '#ff6100ff', '#ff6200ff', '#ff6300ff', '#ff6400ff', '#ff6500ff', '#ff6600ff', '#ff6700ff', '#ff6800ff', '#ff6900ff', '#ff6a00ff', '#ff6b00ff', '#ff6c00ff', '#ff6d00ff', '#ff6e00ff', '#ff6f00ff', '#ff7000ff', '#ff7100ff', '#ff7200ff', '#ff7300ff', '#ff7400ff', '#ff7500ff', '#ff7600ff', '#ff7700ff', '#ff7800ff', '#ff7900ff', '#ff7a00ff', '#ff7b00ff', '#ff7c00ff', '#ff7d00ff', '#ff7e00ff', '#ff7f00ff', '#ff8000ff', '#ff8100ff', '#ff8200ff', '#ff8300ff', '#ff8400ff', '#ff8500ff', '#ff8600ff', '#ff8700ff', '#ff8800ff', '#ff8900ff', '#ff8a00ff', '#ff8b00ff', '#ff8c00ff', '#ff8d00ff', '#ff8e00ff', '#ff8f00ff', '#ff9000ff', '#ff9100ff', '#ff9200ff', '#ff9300ff', '#ff9400ff', '#ff9500ff', '#ff9600ff', '#ff9700ff', '#ff9800ff', '#ff9900ff', '#ff9a00ff', '#ff9b00ff', '#ff9c00ff', '#ff9d00ff', '#ff9e00ff', '#ff9f00ff', '#ffa000ff', '#ffa100ff', '#ffa200ff', '#ffa300ff', '#ffa400ff', '#ffa500ff', '#ffa600ff', '#ffa600ff', '#ffa700ff', '#ffa700ff', '#ffa800ff', '#ffa800ff', '#ffa900ff', '#ffa900ff', '#ffaa00ff', '#ffaa00ff', '#ffab00ff', '#ffab00ff', '#ffac00ff', '#ffad00ff', '#ffad00ff', '#ffae00ff', '#ffae00ff', '#ffaf00ff', '#ffaf00ff', '#ffb000ff', '#ffb000ff', '#ffb100ff', '#ffb100ff', '#ffb200ff', '#ffb300ff', '#ffb300ff', '#ffb400ff', '#ffb400ff', '#ffb500ff', '#ffb500ff', '#ffb600ff', '#ffb600ff', '#ffb700ff', '#ffb700ff', '#ffb800ff', '#ffb900ff', '#ffb900ff', '#ffba00ff', '#ffba00ff', '#ffbb00ff', '#ffbb00ff', '#ffbc00ff', '#ffbc00ff', '#ffbd00ff', '#ffbd00ff', '#ffbe00ff', '#ffbe00ff', '#ffbf00ff', '#ffc000ff', '#ffc000ff', '#ffc100ff', '#ffc100ff', '#ffc200ff', '#ffc200ff', '#ffc300ff', '#ffc300ff', '#ffc400ff', '#ffc400ff', '#ffc500ff', '#ffc600ff', '#ffc600ff', '#ffc700ff', '#ffc700ff', '#ffc800ff', '#ffc800ff', '#ffc900ff', '#ffc900ff', '#ffca00ff', '#ffca00ff', '#ffcb00ff', '#ffcc00ff', '#ffcc00ff', '#ffcd00ff', '#ffcd00ff', '#ffce00ff', '#ffce00ff', '#ffcf00ff', '#ffcf00ff', '#ffd000ff', '#ffd000ff', '#ffd100ff', '#ffd200ff', '#ffd200ff', '#ffd300ff', '#ffd300ff', '#ffd400ff', '#ffd400ff', '#ffd500ff', '#ffd500ff', '#ffd600ff', '#ffd600ff', '#ffd700ff', '#ffd700ff', '#ffd800ff', '#ffd900ff', '#ffd900ff', '#ffda00ff', '#ffda00ff', '#ffdb00ff', '#ffdb00ff', '#ffdc00ff', '#ffdc00ff', '#ffdd00ff', '#ffdd00ff', '#ffde00ff', '#ffdf00ff', '#ffdf00ff', '#ffe000ff', '#ffe000ff', '#ffe100ff', '#ffe100ff', '#ffe200ff', '#ffe200ff', '#ffe300ff', '#ffe300ff', '#ffe400ff', '#ffe500ff', '#ffe500ff', '#ffe600ff', '#ffe600ff', '#ffe700ff', '#ffe700ff', '#ffe800ff', '#ffe800ff', '#ffe900ff', '#ffe900ff', '#ffea00ff', '#ffea00ff', '#ffeb00ff', '#ffec00ff', '#ffec00ff', '#ffed00ff', '#ffed00ff', '#ffee00ff', '#ffee00ff', '#ffef00ff', '#ffef00ff', '#fff000ff', '#fff000ff', '#fff100ff', '#fff200ff', '#fff200ff', '#fff300ff', '#fff300ff', '#fff400ff', '#fff400ff', '#fff500ff', '#fff500ff', '#fff600ff', '#fff600ff', '#fff700ff', '#fff800ff', '#fff800ff', '#fff900ff', '#fff900ff', '#fffa00ff', '#fffa00ff', '#fffb00ff', '#fffb00ff', '#fffc00ff', '#fffc00ff', '#fffd00ff', '#fffe00ff', '#fffe00ff', '#ffff00ff', '#ffff00ff', '#ffff00ff', '#fdfe00ff', '#fcfe00ff', '#fafd00ff', '#f9fc00ff', '#f7fb00ff', '#f6fb00ff', '#f4fa00ff', '#f3f900ff', '#f1f800ff', '#f0f800ff', '#eef700ff', '#edf600ff', '#ebf500ff', '#e9f500ff', '#e8f400ff', '#e6f300ff', '#e5f200ff', '#e3f100ff', '#e2f100ff', '#e0f000ff', '#dfef00ff', '#ddee00ff', '#dcee00ff', '#daed00ff', '#d9ec00ff', '#d7eb00ff', '#d5eb00ff', '#d4ea00ff', '#d2e900ff', '#d1e800ff', '#cfe700ff', '#cee700ff', '#cce600ff', '#cbe500ff', '#c9e400ff', '#c8e400ff', '#c6e300ff', '#c5e200ff', '#c3e100ff', '#c1e100ff', '#c0e000ff', '#bedf00ff', '#bdde00ff', '#bbde00ff', '#badd00ff', '#b8dc00ff', '#b7db00ff', '#b5da00ff', '#b4da00ff', '#b2d900ff', '#b0d800ff', '#afd700ff', '#add700ff', '#acd600ff', '#aad500ff', '#a9d400ff', '#a7d400ff', '#a6d300ff', '#a4d200ff', '#a3d100ff', '#a1d000ff', '#a0d000ff', '#9ecf00ff', '#9cce00ff', '#9bcd00ff', '#99cd00ff', '#98cc00ff', '#96cb00ff', '#95ca00ff', '#93ca00ff', '#92c900ff', '#90c800ff', '#8fc700ff', '#8dc700ff', '#8cc600ff', '#8ac500ff', '#88c400ff', '#87c300ff', '#85c300ff', '#84c200ff', '#82c100ff', '#81c000ff', '#7fc000ff', '#7ebf00ff', '#7cbe00ff', '#7bbd00ff', '#79bd00ff', '#78bc00ff', '#76bb00ff', '#74ba00ff', '#73b900ff', '#71b900ff', '#70b800ff', '#6eb700ff', '#6db600ff', '#6bb600ff', '#6ab500ff', '#68b400ff', '#67b300ff', '#65b300ff', '#64b200ff', '#62b100ff', '#60b000ff', '#5fb000ff', '#5daf00ff', '#5cae00ff', '#5aad00ff', '#59ac00ff', '#57ac00ff', '#56ab00ff', '#54aa00ff', '#53a900ff', '#51a900ff', '#50a800ff', '#4ea700ff', '#4ca600ff', '#4ba600ff', '#49a500ff', '#48a400ff', '#46a300ff', '#45a200ff', '#43a200ff', '#42a100ff', '#40a000ff', '#3f9f00ff', '#3d9f00ff', '#3c9e00ff', '#3a9d00ff', '#389c00ff', '#379c00ff', '#359b00ff', '#349a00ff', '#329900ff', '#319900ff', '#2f9800ff', '#2e9700ff', '#2c9600ff', '#2b9500ff', '#299500ff', '#289400ff', '#269300ff', '#249200ff', '#239200ff', '#219100ff', '#209000ff', '#1e8f00ff', '#1d8f00ff', '#1b8e00ff', '#1a8d00ff', '#188c00ff', '#178b00ff', '#158b00ff', '#148a00ff', '#128900ff', '#108800ff', '#0f8800ff', '#0d8700ff', '#0c8600ff', '#0a8500ff', '#098500ff', '#078400ff', '#068300ff', '#048200ff', '#038200ff', '#018100ff', '#008000ff']);
+    
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.x = d3.scale.linear()
+              .domain([-120.0, -70.0])
+              .range([0, 450 - 50]);
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.legend = L.control({position: 'topright'});
+    color_map_6deacf9b9015561d0262e25e37a222e3.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_6deacf9b9015561d0262e25e37a222e3.legend.addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.xAxis = d3.svg.axis()
+        .scale(color_map_6deacf9b9015561d0262e25e37a222e3.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([-120.0, -103.33333333333333, -86.66666666666666, -70.0]);
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.g = color_map_6deacf9b9015561d0262e25e37a222e3.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.g.selectAll("rect")
+        .data(color_map_6deacf9b9015561d0262e25e37a222e3.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_6deacf9b9015561d0262e25e37a222e3.x(color_map_6deacf9b9015561d0262e25e37a222e3.color.domain()[i - 1]) : color_map_6deacf9b9015561d0262e25e37a222e3.x.range()[0],
+            x1: i < color_map_6deacf9b9015561d0262e25e37a222e3.color.domain().length ? color_map_6deacf9b9015561d0262e25e37a222e3.x(color_map_6deacf9b9015561d0262e25e37a222e3.color.domain()[i]) : color_map_6deacf9b9015561d0262e25e37a222e3.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_6deacf9b9015561d0262e25e37a222e3.g.call(color_map_6deacf9b9015561d0262e25e37a222e3.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("LTE RSRP (dBm)");
+    
+            var circle_marker_e79fef144829ae89e4821c1fc10c09eb = L.circleMarker(
+                [4.012203, 9.7456888],
+                {"bubblingMouseEvents": true, "color": "#ff4f00ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4f00ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_33fe9e667b2cd749a5b42f81066f2bc4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4f3f1c0843a9839dc9c9b270bf3d628d = $(`<div id="html_4f3f1c0843a9839dc9c9b270bf3d628d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -112.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012203<br>              <b>Longitude:</b> 9.745689<br>              <b>Datetime:</b> 2026-10-01T18:38:45.073+0100         </div>         </div>`)[0];
+                popup_33fe9e667b2cd749a5b42f81066f2bc4.setContent(html_4f3f1c0843a9839dc9c9b270bf3d628d);
+            
+        
+
+        circle_marker_e79fef144829ae89e4821c1fc10c09eb.bindPopup(popup_33fe9e667b2cd749a5b42f81066f2bc4)
+        ;
+
+        
+    
+    
+            circle_marker_e79fef144829ae89e4821c1fc10c09eb.bindTooltip(
+                `<div>
+                     LTE RSRP: -112.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_337f9fb149dfabeac7d28fab3d6498be = L.circleMarker(
+                [4.0122896, 9.7456412],
+                {"bubblingMouseEvents": true, "color": "#ff7700ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7700ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_3b36e776b5454866cd5a9c56e896fb0e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fd8d97f4115065250097d268c12d1993 = $(`<div id="html_fd8d97f4115065250097d268c12d1993" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -108.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012290<br>              <b>Longitude:</b> 9.745641<br>              <b>Datetime:</b> 2026-10-01T18:38:20.066+0100         </div>         </div>`)[0];
+                popup_3b36e776b5454866cd5a9c56e896fb0e.setContent(html_fd8d97f4115065250097d268c12d1993);
+            
+        
+
+        circle_marker_337f9fb149dfabeac7d28fab3d6498be.bindPopup(popup_3b36e776b5454866cd5a9c56e896fb0e)
+        ;
+
+        
+    
+    
+            circle_marker_337f9fb149dfabeac7d28fab3d6498be.bindTooltip(
+                `<div>
+                     LTE RSRP: -108.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b740c73d09e2b4c43093dd7fb027988d = L.circleMarker(
+                [4.012068, 9.745763],
+                {"bubblingMouseEvents": true, "color": "#ff7700ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7700ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_6292475343da3ae46679593ebc0599a3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_302918158c10179465f624b3214f035e = $(`<div id="html_302918158c10179465f624b3214f035e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -108.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012068<br>              <b>Longitude:</b> 9.745763<br>              <b>Datetime:</b> 2026-10-01T18:38:55.072+0100         </div>         </div>`)[0];
+                popup_6292475343da3ae46679593ebc0599a3.setContent(html_302918158c10179465f624b3214f035e);
+            
+        
+
+        circle_marker_b740c73d09e2b4c43093dd7fb027988d.bindPopup(popup_6292475343da3ae46679593ebc0599a3)
+        ;
+
+        
+    
+    
+            circle_marker_b740c73d09e2b4c43093dd7fb027988d.bindTooltip(
+                `<div>
+                     LTE RSRP: -108.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ec7f80a8caecb61181295ade4bf865e = L.circleMarker(
+                [4.0127452, 9.7453908],
+                {"bubblingMouseEvents": true, "color": "#ff6300ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff6300ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_b2718eaed7ce905c380aa4b57e1c031f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d6f8b6b7d3d6fd0cd72dffc8e2b3f6dd = $(`<div id="html_d6f8b6b7d3d6fd0cd72dffc8e2b3f6dd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -110.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012745<br>              <b>Longitude:</b> 9.745391<br>              <b>Datetime:</b> 2026-10-01T18:38:15.076+0100         </div>         </div>`)[0];
+                popup_b2718eaed7ce905c380aa4b57e1c031f.setContent(html_d6f8b6b7d3d6fd0cd72dffc8e2b3f6dd);
+            
+        
+
+        circle_marker_4ec7f80a8caecb61181295ade4bf865e.bindPopup(popup_b2718eaed7ce905c380aa4b57e1c031f)
+        ;
+
+        
+    
+    
+            circle_marker_4ec7f80a8caecb61181295ade4bf865e.bindTooltip(
+                `<div>
+                     LTE RSRP: -110.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4675d2b3c4a8f83dd162a11aeddaf50 = L.circleMarker(
+                [4.0127699, 9.7453772],
+                {"bubblingMouseEvents": true, "color": "#ff5900ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff5900ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_1c2c44150d895d6cdc62959f8169fb84 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a560afda4a5102cd6437dd14814fec69 = $(`<div id="html_a560afda4a5102cd6437dd14814fec69" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -111.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012770<br>              <b>Longitude:</b> 9.745377<br>              <b>Datetime:</b> 2026-10-01T18:38:35.071+0100         </div>         </div>`)[0];
+                popup_1c2c44150d895d6cdc62959f8169fb84.setContent(html_a560afda4a5102cd6437dd14814fec69);
+            
+        
+
+        circle_marker_b4675d2b3c4a8f83dd162a11aeddaf50.bindPopup(popup_1c2c44150d895d6cdc62959f8169fb84)
+        ;
+
+        
+    
+    
+            circle_marker_b4675d2b3c4a8f83dd162a11aeddaf50.bindTooltip(
+                `<div>
+                     LTE RSRP: -111.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e476fe348e11c6d9659f90c5c51ef989 = L.circleMarker(
+                [4.012068, 9.745763],
+                {"bubblingMouseEvents": true, "color": "#ff4500ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4500ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_cf8d4a557d562b4bc01dae5add9f7245 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_03ef3191f9a9e6ae3f04a0e8f04d346c = $(`<div id="html_03ef3191f9a9e6ae3f04a0e8f04d346c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -113.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012068<br>              <b>Longitude:</b> 9.745763<br>              <b>Datetime:</b> 2026-10-01T18:38:50.073+0100         </div>         </div>`)[0];
+                popup_cf8d4a557d562b4bc01dae5add9f7245.setContent(html_03ef3191f9a9e6ae3f04a0e8f04d346c);
+            
+        
+
+        circle_marker_e476fe348e11c6d9659f90c5c51ef989.bindPopup(popup_cf8d4a557d562b4bc01dae5add9f7245)
+        ;
+
+        
+    
+    
+            circle_marker_e476fe348e11c6d9659f90c5c51ef989.bindTooltip(
+                `<div>
+                     LTE RSRP: -113.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fc2d2278ed103b630db0f8e5a3e75ce = L.circleMarker(
+                [4.0120789, 9.745757],
+                {"bubblingMouseEvents": true, "color": "#ff7700ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7700ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_b311fa9db5b82a7bcb3929114a464975 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_37d0a250ccb2a4502c9417e5e5ad12e1 = $(`<div id="html_37d0a250ccb2a4502c9417e5e5ad12e1" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -108.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012079<br>              <b>Longitude:</b> 9.745757<br>              <b>Datetime:</b> 2026-10-01T18:39:00.066+0100         </div>         </div>`)[0];
+                popup_b311fa9db5b82a7bcb3929114a464975.setContent(html_37d0a250ccb2a4502c9417e5e5ad12e1);
+            
+        
+
+        circle_marker_8fc2d2278ed103b630db0f8e5a3e75ce.bindPopup(popup_b311fa9db5b82a7bcb3929114a464975)
+        ;
+
+        
+    
+    
+            circle_marker_8fc2d2278ed103b630db0f8e5a3e75ce.bindTooltip(
+                `<div>
+                     LTE RSRP: -108.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ae1cc1c2425f8bef1a8e60aa753157a = L.circleMarker(
+                [4.0126502, 9.745443],
+                {"bubblingMouseEvents": true, "color": "#ff4f00ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4f00ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_d91ef7e4bcbcbba71071e3531d8899e6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_53e010147b1215321e9d9515181cc5be = $(`<div id="html_53e010147b1215321e9d9515181cc5be" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -112.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012650<br>              <b>Longitude:</b> 9.745443<br>              <b>Datetime:</b> 2026-10-01T18:38:25.071+0100         </div>         </div>`)[0];
+                popup_d91ef7e4bcbcbba71071e3531d8899e6.setContent(html_53e010147b1215321e9d9515181cc5be);
+            
+        
+
+        circle_marker_2ae1cc1c2425f8bef1a8e60aa753157a.bindPopup(popup_d91ef7e4bcbcbba71071e3531d8899e6)
+        ;
+
+        
+    
+    
+            circle_marker_2ae1cc1c2425f8bef1a8e60aa753157a.bindTooltip(
+                `<div>
+                     LTE RSRP: -112.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_683bb3f2c8a86fb5c27347a93d513a3f = L.circleMarker(
+                [4.0126502, 9.745443],
+                {"bubblingMouseEvents": true, "color": "#ff5900ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff5900ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_71f637477305e203372b412c660dea01 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e50504e0699bfbf0d57f747346d1908d = $(`<div id="html_e50504e0699bfbf0d57f747346d1908d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -111.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012650<br>              <b>Longitude:</b> 9.745443<br>              <b>Datetime:</b> 2026-10-01T18:38:30.068+0100         </div>         </div>`)[0];
+                popup_71f637477305e203372b412c660dea01.setContent(html_e50504e0699bfbf0d57f747346d1908d);
+            
+        
+
+        circle_marker_683bb3f2c8a86fb5c27347a93d513a3f.bindPopup(popup_71f637477305e203372b412c660dea01)
+        ;
+
+        
+    
+    
+            circle_marker_683bb3f2c8a86fb5c27347a93d513a3f.bindTooltip(
+                `<div>
+                     LTE RSRP: -111.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b16a2967a45e8c52d4816d5fd29ca27b = L.circleMarker(
+                [4.012769, 9.7453777],
+                {"bubblingMouseEvents": true, "color": "#ff6300ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff6300ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_bef1f0b1179ebf3039c6bba2b699297d);
+        
+    
+        var popup_eae988d10540f74de255523ee6a3a8c8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a725994535bbae982cb5c2812f7272c = $(`<div id="html_4a725994535bbae982cb5c2812f7272c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 230px;">             <h4 style="margin-bottom: 8px;">                 LTE RSRP Measurement             </h4>              <b>Value:</b>             -110.00 dBm<br>              <b>Carrier:</b> Orange Cameroun<br>              <b>PCI:</b> 347<br>              <b>Cell ID:</b> 2931688<br>              <b>Band:</b> 3<br>              <b>EARFCN:</b> 1300<br>              <b>Latitude:</b> 4.012769<br>              <b>Longitude:</b> 9.745378<br>              <b>Datetime:</b> 2026-10-01T18:38:40.072+0100         </div>         </div>`)[0];
+                popup_eae988d10540f74de255523ee6a3a8c8.setContent(html_4a725994535bbae982cb5c2812f7272c);
+            
+        
+
+        circle_marker_b16a2967a45e8c52d4816d5fd29ca27b.bindPopup(popup_eae988d10540f74de255523ee6a3a8c8)
+        ;
+
+        
+    
+    
+            circle_marker_b16a2967a45e8c52d4816d5fd29ca27b.bindTooltip(
+                `<div>
+                     LTE RSRP: -110.00 dBm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
