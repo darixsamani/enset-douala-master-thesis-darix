@@ -114,6 +114,7 @@ htmlcov/
 data/raw/
 data/
 data/processed/
+notebooks/eda/maps/*
 
 # ==========================================
 # Generated plots and figures
